@@ -1,0 +1,42 @@
+/* Shared styles for the photo tools */
+
+:root { --accent:#7dd3fc; --panel:rgba(15,18,25,0.82); --line:rgba(255,255,255,0.12); }
+
+/* Home link */
+.home { position:fixed; top:12px; left:12px; z-index:5; color:#fff; background:var(--panel); padding:6px 10px;
+        border-radius:10px; font-size:13px; text-decoration:none; border:1px solid var(--line); }
+
+/* Control panel */
+#ui { position:fixed; left:50%; bottom:14px; transform:translateX(-50%); width:min(94vw, 520px);
+      background:var(--panel); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+      border:1px solid var(--line); border-radius:16px; color:#fff; z-index:2;
+      box-shadow:0 10px 30px rgba(0,0,0,0.4); transition:transform .25s ease, opacity .25s ease; }
+#ui.hidden { transform:translate(-50%, calc(100% + 30px)); opacity:0; }
+
+#toggle { position:fixed; left:50%; bottom:14px; transform:translateX(-50%); z-index:3;
+          width:48px; height:48px; border-radius:50%; border:1px solid var(--line);
+          background:var(--panel); color:#fff; font-size:20px; cursor:pointer; display:none;
+          box-shadow:0 6px 20px rgba(0,0,0,0.4); }
+#toggle.show { display:block; }
+
+.panel-head { display:flex; justify-content:space-between; align-items:center; padding:10px 14px 0; font-size:12px;
+              text-transform:uppercase; letter-spacing:.08em; color:#9aa4b2; }
+#hideBtn { background:none; border:none; color:#9aa4b2; font-size:13px; cursor:pointer; padding:0; }
+.panel-body { padding:10px 14px 14px; display:grid; gap:12px; }
+
+.btn { background:rgba(255,255,255,0.08); border:1px solid var(--line); color:#fff; border-radius:10px;
+       padding:10px 12px; font:14px system-ui, sans-serif; cursor:pointer; text-align:center; }
+.btn:active { background:rgba(255,255,255,0.18); }
+.btn.primary { background:var(--accent); color:#0b1320; border-color:transparent; font-weight:600; }
+
+select { background:rgba(255,255,255,0.08); color:#fff; border:1px solid var(--line); border-radius:10px;
+         padding:10px; font:14px system-ui, sans-serif; }
+select option { color:#000; }
+
+input[type=range] { width:100%; accent-color:var(--accent); }
+input[type=file] { color:#c9d1dc; font-size:13px; }
+
+label.slider { display:grid; gap:6px; font-size:13px; color:#c9d1dc; }
+
+.about { margin:0; font-size:12px; text-align:center; color:#9aa4b2; }
+.about a { color:var(--accent); }
